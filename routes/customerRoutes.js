@@ -6,10 +6,12 @@ const {createCustomer ,
       deleteCustomer
 } = require("../controllers/customerController")
 
+const authMiddleware = require("../middleware/authMiddleware");
+
 const router = express.Router();
 
 router.post("/",createCustomer);
-router.get("/", getCustomers);
+router.get("/", authMiddleware,getCustomers);
 router.get("/:id", getCustomerById);
 router.patch("/:id", updateCustomer);
 router.delete("/:id", deleteCustomer);
