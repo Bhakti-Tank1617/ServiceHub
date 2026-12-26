@@ -1,3 +1,5 @@
+const authMiddleware = require("../middleware/authMiddleware");
+
 const express = require("express");
 const { createRepair,
      getRepairsByCustomer
@@ -5,7 +7,7 @@ const { createRepair,
 
 const router = express.Router();
 
-router.post("/:customerId/repairs", createRepair);
-router.get("/:customerId/repairs", getRepairsByCustomer);
+router.post("/:customerId/repairs", authMiddleware,createRepair);
+router.get("/:customerId/repairs",authMiddleware, getRepairsByCustomer);
 
 module.exports = router;

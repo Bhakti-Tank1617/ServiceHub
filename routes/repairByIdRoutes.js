@@ -1,3 +1,6 @@
+const authMiddleware = require("../middleware/authMiddleware")
+const authorizeRoles = require("../middleware/roleMiddleware")
+
 const express = require("express");
 const { getRepairById,
     updateRepairStatus,
@@ -7,9 +10,9 @@ const { getRepairById,
 
 const router = express.Router();
 
-router.get("/:repairId", getRepairById);
-router.patch("/:repairId/status", updateRepairStatus);
-router.delete("/:repairId",deleteRepair)
-router.patch("/:repairId/technician", assignTechnician);
+router.get("/:repairId", authMiddleware,getRepairById);
+router.patch("/:repairId/status",authMiddleware, updateRepairStatus);
+router.delete("/:repairId", authMiddleware,deleteRepair)
+router.patch("/:repairId/technician",authMiddleware, authorizeRoles("admin"),assignTechnician);
 
 module.exports = router;

@@ -7,13 +7,13 @@ const {createCustomer ,
 } = require("../controllers/customerController")
 
 const authMiddleware = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
 
 const router = express.Router();
 
-router.post("/",createCustomer);
+router.post("/", authMiddleware , createCustomer);
 router.get("/", authMiddleware,getCustomers);
-router.get("/:id", getCustomerById);
-router.patch("/:id", updateCustomer);
-router.delete("/:id", deleteCustomer);
-
+router.get("/:id", authMiddleware , getCustomerById);
+router.patch("/:id", authMiddleware ,  updateCustomer);
+router.delete("/:id", authMiddleware, authorizeRoles("admin"), deleteCustomer);
 module.exports = router;

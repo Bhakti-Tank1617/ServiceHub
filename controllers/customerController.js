@@ -130,10 +130,10 @@ const updateCustomer = async (req, res) => {
       (
         "phone" in updates &&
         (typeof updates.phone !== "string" || !updates.phone.trim())
-      )(
+      )||(
         "email" in updates &&
           (typeof updates.email !== "string" ||
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(updates.email.trim())),
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(updates.email.trim()))
       )
     ) {
       return res.status(400).json({
@@ -189,11 +189,13 @@ const updateCustomer = async (req, res) => {
       data: customer,
     });
   } catch (error) {
+    console.error("Update customer error:", error);
+
     res.status(500).json({
-      success: false,
-      message: "Failed to update customer",
+        success: false,
+        message: "Failed to update customer"
     });
-  }
+}
 };
 
 const deleteCustomer = async (req, res) => {
