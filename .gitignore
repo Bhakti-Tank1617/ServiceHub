@@ -1,11 +1,26 @@
 # Dependencies
 node_modules/
+Backend/node_modules/
+Frontend/node_modules/
+backend/node_modules/
+frontend/node_modules/
 
 # Environment variables
 .env
+.env.*
+!.env.example
+Backend/.env
+Frontend/.env
+backend/.env
+frontend/.env
 
-# Logs
-*.log
-
-# Build files
+# Production builds
 dist/
+Frontend/dist/
+frontend/dist/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -5,6 +5,7 @@ const customerRoutes = require("./routes/customerRoutes")
 const repairRoutes = require("./routes/repairRoutes");
 const repairByIdRoutes = require("./routes/repairByIdRoutes");
 const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use("/api/customers" , customerRoutes);
 app.use("/api/customers", repairRoutes);
 app.use("/api/repairs", repairByIdRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
 
 app.get("/", (req, res) => {
   res.send("Welcome to the ServiceHub API");
